@@ -5,6 +5,20 @@
 Not published yet. Store links appear here and on the project site once the first
 release clears review — follow [[Publishing and Releases]] for progress.
 
+## From a release (no build tools needed)
+
+Every tag publishes ready-made packages on the
+[releases page](https://github.com/amiranmanesh/bale-privacy-extension/releases):
+
+```
+bale-privacy-<version>-chrome.zip
+bale-privacy-<version>-firefox.zip
+```
+
+Download the one for your browser, unzip it, and load the unzipped folder as an
+unpacked extension with the steps below. This is the same artefact that goes to the
+stores, built from the tagged source by the release workflow.
+
 ## From source
 
 Requires [Node](https://nodejs.org) 20 or newer (the repo pins 22 in `.nvmrc`).
