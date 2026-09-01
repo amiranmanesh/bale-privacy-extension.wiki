@@ -1,3 +1,5 @@
+> **Language:** **English** · [فارسی](معماری)
+
 # Architecture
 
 Full detail lives in [`docs/ARCHITECTURE.md`](https://github.com/amiranmanesh/bale-privacy-extension/blob/main/docs/ARCHITECTURE.md).

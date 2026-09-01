@@ -1,3 +1,5 @@
+> **Language:** **English** · [فارسی](رفع-مشکل)
+
 # Troubleshooting
 
 ## Nothing is blurred at all

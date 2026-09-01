@@ -1,3 +1,5 @@
+> **Language:** **English** · [فارسی](نصب)
+
 # Installation
 
 ## From the stores

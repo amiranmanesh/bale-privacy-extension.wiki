@@ -1,3 +1,5 @@
+> **Language:** **English** · [فارسی](نگهداری-سلکتورها)
+
 # Selector maintenance
 
 Bale Web is a React app bundled with CSS Modules: every class name in the DOM is a

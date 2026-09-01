@@ -1,3 +1,5 @@
+> **Language:** **English** · [فارسی](انتشار-و-ریلیز)
+
 # Publishing and releases
 
 ## Cutting a release

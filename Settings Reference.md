@@ -1,3 +1,5 @@
+> **Language:** **English** · [فارسی](راهنمای-تنظیمات)
+
 # Settings reference
 
 Open the popup from the toolbar icon for the common switches, or **All settings** for

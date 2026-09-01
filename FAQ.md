@@ -1,3 +1,5 @@
+> **Language:** **English** · [فارسی](سوالات-متداول)
+
 # FAQ
 
 **Does it hide my messages from Bale, or encrypt anything?**

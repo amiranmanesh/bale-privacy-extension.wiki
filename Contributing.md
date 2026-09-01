@@ -1,3 +1,5 @@
+> **Language:** **English** · [فارسی](مشارکت)
+
 # Contributing
 
 The most valuable contribution is a report that a category stopped blurring after a
