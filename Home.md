@@ -6,7 +6,10 @@ Blur chat names, message previews, message text, photos and profile pictures on
 [web.bale.ai](https://web.bale.ai/chat) until you actually need to read them.
 Open source, MIT licensed, Chrome and Firefox.
 
+**[Add to Firefox](https://addons.mozilla.org/firefox/addon/privacy-for-bale-web/)** ·
 **Project site:** https://amiranmanesh.github.io/bale-privacy-extension · **Source:** https://github.com/amiranmanesh/bale-privacy-extension
+
+Chrome, Edge and Opera are not submitted yet — see [[Installation]] for the release package.
 
 > Independent project. Not affiliated with, endorsed by, or connected to Bale.
 

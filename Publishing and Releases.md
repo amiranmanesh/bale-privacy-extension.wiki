@@ -52,23 +52,56 @@ Add these repository secrets and the Release workflow uploads on every tag:
 `CHROME_EXTENSION_ID`, `CHROME_CLIENT_ID`, `CHROME_CLIENT_SECRET`,
 `CHROME_REFRESH_TOKEN`.
 
-## Firefox Add-ons (AMO)
+## Firefox Add-ons (AMO) — published
 
-1. Sign in at <https://addons.mozilla.org/developers/>
-2. **Submit a New Add-on** → upload `bale-privacy-<version>-firefox.zip`
-3. Because the package is built with a bundler, AMO requires the **source code** too:
-   upload `bale-privacy-source.zip` and give these build instructions:
+**Live:** <https://addons.mozilla.org/firefox/addon/privacy-for-bale-web/>
 
-   ```
-   Requirements: Node 22 (see .nvmrc), npm.
-   Build:  npm ci && npm run build:firefox
-   Output: dist/firefox/ — identical to the submitted package.
-   ```
+The add-on id `{9699286f-8a2b-4bf9-94fa-f3b8aedb9814}` is pinned in
+`scripts/manifest.mjs` and must never change: it is what ties every future upload to this
+listing instead of creating a second one.
 
-4. The add-on id is pinned in `scripts/manifest.mjs` and must never change between
-   releases
+### Automatic uploads
 
-To automate: add `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` as repository secrets.
+Pushing a `v*` tag runs the release workflow, which builds the package, attaches it to the
+GitHub release, then signs and uploads it to AMO. It first asks AMO which version is live
+and skips the upload if that version is already there, so re-running a release is safe.
+
+Two repository secrets switch it on, both generated at
+<https://addons.mozilla.org/developers/addon/api/key/>:
+
+| Secret | Value |
+| --- | --- |
+| `AMO_JWT_ISSUER` | JWT issuer, looks like `user:12345678:123` |
+| `AMO_JWT_SECRET` | JWT secret — shown once, regenerate if lost |
+
+Add them under **Settings → Secrets and variables → Actions → New repository secret**.
+Until they exist the step is skipped and the release still succeeds.
+
+The upload includes `bale-privacy-source.zip`, which AMO requires because the shipped
+bundles are minified by esbuild.
+
+### What stays manual
+
+`web-ext sign` uploads the package only. The listing text, screenshots, categories and
+privacy policy are edited in the Developer Hub; the copy to paste lives in
+[`AMO.md`](https://github.com/amiranmanesh/bale-privacy-extension/blob/main/AMO.md).
+
+### Manual upload
+
+```bash
+npm run verify && npm run package
+npx web-ext sign --source-dir dist/firefox --channel listed \
+  --upload-source-code release/bale-privacy-source.zip \
+  --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
+```
+
+Build instructions for a reviewer, if asked:
+
+```
+Requirements: Node 22 (see .nvmrc), npm.
+Build:  npm ci && npm run build:firefox
+Output: dist/firefox/ — identical to the submitted package.
+```
 
 ## Other Chromium stores
 

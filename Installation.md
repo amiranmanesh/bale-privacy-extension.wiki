@@ -4,8 +4,19 @@
 
 ## From the stores
 
-Not published yet. Store links appear here and on the project site once the first
-release clears review — follow [[Publishing and Releases]] for progress.
+### Firefox — [Add to Firefox](https://addons.mozilla.org/firefox/addon/privacy-for-bale-web/)
+
+Published on addons.mozilla.org and screened by Mozilla. Use this: the add-on survives a
+restart and updates itself when a new version is released.
+
+1. Open the [listing](https://addons.mozilla.org/firefox/addon/privacy-for-bale-web/)
+2. **Add to Firefox** → **Add**
+3. Open <https://web.bale.ai/chat> — blurring is on by default
+
+### Chrome, Edge, Opera
+
+Not submitted yet. Use the release package below; it is the same file that will go to the
+store. Follow [[Publishing and Releases]] for progress.
 
 ## From a release (no build tools needed)
 
@@ -54,8 +65,9 @@ After rebuilding, press the reload icon on the extension card, then reload the B
 2. **Load Temporary Add-on…** → select `dist/firefox/manifest.json`
 3. Open <https://web.bale.ai/chat>
 
-Temporary add-ons are removed when Firefox closes. For a permanent install you need a
-signed build — see [[Publishing and Releases]].
+Temporary add-ons are removed when Firefox closes, so this is for development only.
+For everyday use install the signed add-on
+[from addons.mozilla.org](https://addons.mozilla.org/firefox/addon/privacy-for-bale-web/).
 
 ## Browser requirements
 
